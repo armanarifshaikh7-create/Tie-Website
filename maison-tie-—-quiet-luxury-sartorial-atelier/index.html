@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxury Silk Ties — The Collection | Maison Tie</title>
+    <meta name="description" content="Hand-finished silk ties, made in small runs in Como. Free insured shipping, 30-day returns, secure SSL checkout." />
+    <meta property="og:title" content="Luxury Silk Ties — The Collection | Maison Tie" />
+    <meta property="og:description" content="Hand-finished silk ties, made in small runs in Como. Free insured shipping, 30-day returns, secure SSL checkout." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if (new URLSearchParams(location.search).has('qa')) {
+        window.addEventListener('load', () => {
+          const issues = [];
+
+          // 1. Check single H1
+          const h1s = document.querySelectorAll('h1');
+          if (h1s.length !== 1) issues.push(`Expected 1 <h1>, found ${h1s.length}`);
+
+          // 2. Check images for alt + dimensions
+          document.querySelectorAll('img').forEach(img => {
+            if (!img.hasAttribute('alt')) issues.push(['Missing alt', img]);
+            if (!img.getAttribute('width') || !img.getAttribute('height')) {
+              issues.push(['Missing width/height (CLS risk)', img]);
+            }
+          });
+
+          // 3. Check inputs for labels
+          document.querySelectorAll('input, select, textarea').forEach(el => {
+            if (el.type === 'hidden') return;
+            const id = el.id;
+            const hasLabel = id && document.querySelector(`label[for="${id}"]`);
+            const hasAria = el.hasAttribute('aria-label') || el.hasAttribute('aria-labelledby');
+            if (!hasLabel && !hasAria) issues.push(['Unlabelled input', el]);
+          });
+
+          // 4. Check buttons for accessible name
+          document.querySelectorAll('button').forEach(btn => {
+            const name = btn.textContent.trim() || btn.getAttribute('aria-label');
+            if (!name) issues.push(['Unnamed button', btn]);
+          });
+
+          // 5. Report reduced-motion status
+          const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          console.info(`[QA] prefers-reduced-motion: ${rm ? 'REDUCE' : 'no-preference'}`);
+
+          if (issues.length === 0) {
+            console.info('%c[QA] PASS — 0 issues found', 'color: #2e6b3e; font-weight: bold');
+          } else {
+            console.warn(`[QA] ${issues.length} issue(s):`, issues);
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
+

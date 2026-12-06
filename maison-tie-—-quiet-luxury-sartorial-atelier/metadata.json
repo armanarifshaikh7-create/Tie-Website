@@ -1,0 +1,6 @@
+{
+  "name": "Maison Tie — Quiet Luxury Sartorial Atelier",
+  "description": "Global architectural shell and interactive storefront for Maison Tie, featuring accessible quiet-luxury motion, sticky header with rAF scroll throttling, cart micro-interactions, and privacy-compliant cookie notice.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
